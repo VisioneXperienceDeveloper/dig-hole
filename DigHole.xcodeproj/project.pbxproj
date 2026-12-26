@@ -1,0 +1,498 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B6BBD6DDF09914854916FA46 /* DigHoleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F82329DE2C4D442A71048A9 /* DigHoleApp.swift */; };
+		59CBFD72DBD745B0A8D78EDD /* GameEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D9BAF3113B0CA82DB92651 /* GameEngine.swift */; };
+		9F0E031AF57043217B883DE8 /* AlienTech.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4182E25EB73528AA5E811806 /* AlienTech.swift */; };
+		BF8604BA3BB0DCFB4E71691B /* Biome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F985E7BA8CB7F7878B4C5F2 /* Biome.swift */; };
+		7A993680E2760CDCB4EC57A6 /* Equipment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C36B3F3CD185F6DDBA8FB10 /* Equipment.swift */; };
+		61FF9E6ACA367E6208FA40F8 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630D4E39156841A4A1A713DC /* GameState.swift */; };
+		5675FE49E0BCBD36B5828E3E /* Ore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98DCEEB3194075270E5DCFFF /* Ore.swift */; };
+		D1CDB14B9BA20EBA37EC5285 /* AudioHapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F311D73FF262A119486FEBD /* AudioHapticsManager.swift */; };
+		41CAF1FB224AF0EB7E9ADBD1 /* GameFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4E7C640FE4DB271232EDC6 /* GameFormat.swift */; };
+		7F176D256B4AA012960E84FB /* PersistenceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E5F6EEAFA173D49D05F9B41 /* PersistenceManager.swift */; };
+		330129CB55957674E0F8B967 /* MineShaftScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278C5C6D3AE80F5C7E6691C6 /* MineShaftScene.swift */; };
+		DC84F32F57E06E686D069BF0 /* TextureAtlasFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68B59B0B019816E0F0FE362D /* TextureAtlasFactory.swift */; };
+		CA8F5D3187552D53E477ACAC /* MainGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48E07E45D3F9FD7DEF57EAF8 /* MainGameView.swift */; };
+		20F8FE8270DA316A20841987 /* ModalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 366B65A0125968D68228D918 /* ModalsView.swift */; };
+		9155F9D2E7EB6FE597BCB5C9 /* AlienLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFBDD6EE57570BDD8C830506 /* AlienLabView.swift */; };
+		241235271BE174A2CA7EAFE3 /* CodexView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 787919D4AD83D3F6FD5620E1 /* CodexView.swift */; };
+		3BFEA01FDCB8F9685CB589FD /* MarketSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8F544CC895E1128D2F6EC2 /* MarketSheetView.swift */; };
+		83A7BFB8FFB6B918D8DB2265 /* MinerManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7EAFF5B5238ABC88C25537A /* MinerManagementView.swift */; };
+		6CFDBA8825D8739404017E06 /* UpgradeSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2F90032C35D823CB8B3BD7 /* UpgradeSheetView.swift */; };
+		6AFD46B5B024E2AC82162387 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8422F1B5C0821327E76963AD /* Assets.xcassets */; };
+		3947E7AC5158FEB43DF203D4 /* GameEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190CCEEA55BB805450A96D93 /* GameEngineTests.swift */; };
+		20E6EA005AEA998C834F7394 /* GameplayShowcaseUITest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2B03E6A9E91C2A1D4B6589 /* GameplayShowcaseUITest.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		EAC7B1D8DB66779087C587D3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1781F676DEDF5767F3243DB0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 147982BEBBBCF1EA792C8730;
+			remoteInfo = DigHole;
+		};
+		42A723CE744C45389CC0E7D1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1781F676DEDF5767F3243DB0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 147982BEBBBCF1EA792C8730;
+			remoteInfo = DigHole;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2F82329DE2C4D442A71048A9 /* DigHoleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DigHoleApp.swift"; path = "DigHole/App/DigHoleApp.swift"; sourceTree = SOURCE_ROOT; };
+		E5D9BAF3113B0CA82DB92651 /* GameEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GameEngine.swift"; path = "DigHole/Core/Engine/GameEngine.swift"; sourceTree = SOURCE_ROOT; };
+		4182E25EB73528AA5E811806 /* AlienTech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AlienTech.swift"; path = "DigHole/Core/Models/AlienTech.swift"; sourceTree = SOURCE_ROOT; };
+		9F985E7BA8CB7F7878B4C5F2 /* Biome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Biome.swift"; path = "DigHole/Core/Models/Biome.swift"; sourceTree = SOURCE_ROOT; };
+		4C36B3F3CD185F6DDBA8FB10 /* Equipment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Equipment.swift"; path = "DigHole/Core/Models/Equipment.swift"; sourceTree = SOURCE_ROOT; };
+		630D4E39156841A4A1A713DC /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GameState.swift"; path = "DigHole/Core/Models/GameState.swift"; sourceTree = SOURCE_ROOT; };
+		98DCEEB3194075270E5DCFFF /* Ore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Ore.swift"; path = "DigHole/Core/Models/Ore.swift"; sourceTree = SOURCE_ROOT; };
+		0F311D73FF262A119486FEBD /* AudioHapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioHapticsManager.swift"; path = "DigHole/Core/Services/AudioHapticsManager.swift"; sourceTree = SOURCE_ROOT; };
+		CA4E7C640FE4DB271232EDC6 /* GameFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GameFormat.swift"; path = "DigHole/Core/Services/GameFormat.swift"; sourceTree = SOURCE_ROOT; };
+		4E5F6EEAFA173D49D05F9B41 /* PersistenceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PersistenceManager.swift"; path = "DigHole/Core/Services/PersistenceManager.swift"; sourceTree = SOURCE_ROOT; };
+		278C5C6D3AE80F5C7E6691C6 /* MineShaftScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MineShaftScene.swift"; path = "DigHole/Scene/MineShaftScene.swift"; sourceTree = SOURCE_ROOT; };
+		68B59B0B019816E0F0FE362D /* TextureAtlasFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TextureAtlasFactory.swift"; path = "DigHole/Scene/TextureAtlasFactory.swift"; sourceTree = SOURCE_ROOT; };
+		48E07E45D3F9FD7DEF57EAF8 /* MainGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MainGameView.swift"; path = "DigHole/UI/MainGameView.swift"; sourceTree = SOURCE_ROOT; };
+		366B65A0125968D68228D918 /* ModalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ModalsView.swift"; path = "DigHole/UI/Modals/ModalsView.swift"; sourceTree = SOURCE_ROOT; };
+		FFBDD6EE57570BDD8C830506 /* AlienLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AlienLabView.swift"; path = "DigHole/UI/Sheets/AlienLabView.swift"; sourceTree = SOURCE_ROOT; };
+		787919D4AD83D3F6FD5620E1 /* CodexView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CodexView.swift"; path = "DigHole/UI/Sheets/CodexView.swift"; sourceTree = SOURCE_ROOT; };
+		AF8F544CC895E1128D2F6EC2 /* MarketSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MarketSheetView.swift"; path = "DigHole/UI/Sheets/MarketSheetView.swift"; sourceTree = SOURCE_ROOT; };
+		B7EAFF5B5238ABC88C25537A /* MinerManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MinerManagementView.swift"; path = "DigHole/UI/Sheets/MinerManagementView.swift"; sourceTree = SOURCE_ROOT; };
+		AE2F90032C35D823CB8B3BD7 /* UpgradeSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UpgradeSheetView.swift"; path = "DigHole/UI/Sheets/UpgradeSheetView.swift"; sourceTree = SOURCE_ROOT; };
+		8422F1B5C0821327E76963AD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "DigHole/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		B0F2065157817A83F04B5787 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "DigHole/Info.plist"; sourceTree = SOURCE_ROOT; };
+		190CCEEA55BB805450A96D93 /* GameEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GameEngineTests.swift"; path = "DigHoleTests/GameEngineTests.swift"; sourceTree = SOURCE_ROOT; };
+		8C2B03E6A9E91C2A1D4B6589 /* GameplayShowcaseUITest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GameplayShowcaseUITest.swift"; path = "DigHoleUITests/GameplayShowcaseUITest.swift"; sourceTree = SOURCE_ROOT; };
+		5141EFFF35ACD6C51F274E4D /* DigHole.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DigHole.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		68D128FAC7073081D8355714 /* DigHoleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DigHoleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		85B425BA2410BA9D460C740C /* DigHoleUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DigHoleUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C9CA6152344BFED51168D765 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D27AC12FC3E4BC51E895943 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0B3BF33C4D2BA57BBC9853C8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A85897F1A32FE9B91C081CD = {
+			isa = PBXGroup;
+			children = (
+				3DFE442710E429386E53D077 /* DigHole */,
+				6AC0C623754F98C0A6294050 /* DigHoleTests */,
+				F144E880E6028CF1531F900A /* DigHoleUITests */,
+				B88D7E26791946AEFDCC8BB7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3DFE442710E429386E53D077 /* DigHole */ = {
+			isa = PBXGroup;
+			children = (
+				2F82329DE2C4D442A71048A9 /* DigHoleApp.swift */,
+				E5D9BAF3113B0CA82DB92651 /* GameEngine.swift */,
+				4182E25EB73528AA5E811806 /* AlienTech.swift */,
+				9F985E7BA8CB7F7878B4C5F2 /* Biome.swift */,
+				4C36B3F3CD185F6DDBA8FB10 /* Equipment.swift */,
+				630D4E39156841A4A1A713DC /* GameState.swift */,
+				98DCEEB3194075270E5DCFFF /* Ore.swift */,
+				0F311D73FF262A119486FEBD /* AudioHapticsManager.swift */,
+				CA4E7C640FE4DB271232EDC6 /* GameFormat.swift */,
+				4E5F6EEAFA173D49D05F9B41 /* PersistenceManager.swift */,
+				278C5C6D3AE80F5C7E6691C6 /* MineShaftScene.swift */,
+				68B59B0B019816E0F0FE362D /* TextureAtlasFactory.swift */,
+				48E07E45D3F9FD7DEF57EAF8 /* MainGameView.swift */,
+				366B65A0125968D68228D918 /* ModalsView.swift */,
+				FFBDD6EE57570BDD8C830506 /* AlienLabView.swift */,
+				787919D4AD83D3F6FD5620E1 /* CodexView.swift */,
+				AF8F544CC895E1128D2F6EC2 /* MarketSheetView.swift */,
+				B7EAFF5B5238ABC88C25537A /* MinerManagementView.swift */,
+				AE2F90032C35D823CB8B3BD7 /* UpgradeSheetView.swift */,
+				8422F1B5C0821327E76963AD /* Assets.xcassets */,
+				B0F2065157817A83F04B5787 /* Info.plist */,
+			);
+			name = DigHole;
+			sourceTree = "<group>";
+		};
+		6AC0C623754F98C0A6294050 /* DigHoleTests */ = {
+			isa = PBXGroup;
+			children = (
+				190CCEEA55BB805450A96D93 /* GameEngineTests.swift */,
+			);
+			name = DigHoleTests;
+			sourceTree = "<group>";
+		};
+		F144E880E6028CF1531F900A /* DigHoleUITests */ = {
+			isa = PBXGroup;
+			children = (
+				8C2B03E6A9E91C2A1D4B6589 /* GameplayShowcaseUITest.swift */,
+			);
+			name = DigHoleUITests;
+			sourceTree = "<group>";
+		};
+		B88D7E26791946AEFDCC8BB7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5141EFFF35ACD6C51F274E4D /* DigHole.app */,
+				68D128FAC7073081D8355714 /* DigHoleTests.xctest */,
+				85B425BA2410BA9D460C740C /* DigHoleUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		147982BEBBBCF1EA792C8730 /* DigHole */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 730829ABE91B9E9559449C71;
+			buildPhases = (
+				8DAE9C34C85542F9903EEFA4,
+				C9CA6152344BFED51168D765,
+				214EAFDDECD4447341A419D4,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = DigHole;
+			productName = DigHole;
+			productReference = 5141EFFF35ACD6C51F274E4D;
+			productType = "com.apple.product-type.application";
+		};
+		208C54D1C19CFF7994A925A1 /* DigHoleTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9D9E17614E53C28989DFBFD7;
+			buildPhases = (
+				72C76486F12816B2584F5FFE,
+				4D27AC12FC3E4BC51E895943,
+				60031A85A96A4D26BD3CA20A,
+			);
+			buildRules = ();
+			dependencies = (
+				3CA135995A75A5945B5AE641,
+			);
+			name = DigHoleTests;
+			productName = DigHoleTests;
+			productReference = 68D128FAC7073081D8355714;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		97C515563B93F0FA83F38612 /* DigHoleUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4B94B7821A186419E6B3B586;
+			buildPhases = (
+				30306FCB18BA23F927409695,
+				0B3BF33C4D2BA57BBC9853C8,
+				ABDDDF7176FAB4CE59FBBE15,
+			);
+			buildRules = ();
+			dependencies = (
+				F48EC836D0BB9D04E2B837DC,
+			);
+			name = DigHoleUITests;
+			productName = DigHoleUITests;
+			productReference = 85B425BA2410BA9D460C740C;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1781F676DEDF5767F3243DB0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = C1B0D475F7746409ADBE8D6F;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (ko, en, Base);
+			mainGroup = 0A85897F1A32FE9B91C081CD;
+			productRefGroup = B88D7E26791946AEFDCC8BB7;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				147982BEBBBCF1EA792C8730,
+				208C54D1C19CFF7994A925A1,
+				97C515563B93F0FA83F38612,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		214EAFDDECD4447341A419D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6AFD46B5B024E2AC82162387,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60031A85A96A4D26BD3CA20A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ABDDDF7176FAB4CE59FBBE15 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8DAE9C34C85542F9903EEFA4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B6BBD6DDF09914854916FA46 /* DigHoleApp.swift in Sources */,
+				59CBFD72DBD745B0A8D78EDD /* GameEngine.swift in Sources */,
+				9F0E031AF57043217B883DE8 /* AlienTech.swift in Sources */,
+				BF8604BA3BB0DCFB4E71691B /* Biome.swift in Sources */,
+				7A993680E2760CDCB4EC57A6 /* Equipment.swift in Sources */,
+				61FF9E6ACA367E6208FA40F8 /* GameState.swift in Sources */,
+				5675FE49E0BCBD36B5828E3E /* Ore.swift in Sources */,
+				D1CDB14B9BA20EBA37EC5285 /* AudioHapticsManager.swift in Sources */,
+				41CAF1FB224AF0EB7E9ADBD1 /* GameFormat.swift in Sources */,
+				7F176D256B4AA012960E84FB /* PersistenceManager.swift in Sources */,
+				330129CB55957674E0F8B967 /* MineShaftScene.swift in Sources */,
+				DC84F32F57E06E686D069BF0 /* TextureAtlasFactory.swift in Sources */,
+				CA8F5D3187552D53E477ACAC /* MainGameView.swift in Sources */,
+				20F8FE8270DA316A20841987 /* ModalsView.swift in Sources */,
+				9155F9D2E7EB6FE597BCB5C9 /* AlienLabView.swift in Sources */,
+				241235271BE174A2CA7EAFE3 /* CodexView.swift in Sources */,
+				3BFEA01FDCB8F9685CB589FD /* MarketSheetView.swift in Sources */,
+				83A7BFB8FFB6B918D8DB2265 /* MinerManagementView.swift in Sources */,
+				6CFDBA8825D8739404017E06 /* UpgradeSheetView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		72C76486F12816B2584F5FFE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3947E7AC5158FEB43DF203D4 /* GameEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		30306FCB18BA23F927409695 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20E6EA005AEA998C834F7394 /* GameplayShowcaseUITest.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3CA135995A75A5945B5AE641 = {
+			isa = PBXTargetDependency;
+			target = 147982BEBBBCF1EA792C8730;
+			targetProxy = EAC7B1D8DB66779087C587D3;
+		};
+		F48EC836D0BB9D04E2B837DC = {
+			isa = PBXTargetDependency;
+			target = 147982BEBBBCF1EA792C8730;
+			targetProxy = 42A723CE744C45389CC0E7D1;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		720053A8D23AE1812A418094 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		935AC6FFCB996012ECD3A455 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6FD51FE8A48050B44AFCCF21 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DigHole/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheolsu.dighole2026;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B2F784F5305FC92A81050698 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DigHole/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheolsu.dighole2026;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4F1805E2FEC17D315B8F5CF3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheolsu.dighole2026Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DigHole.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DigHole";
+			};
+			name = Debug;
+		};
+		68D252F1D9E55DEBB9712E88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheolsu.dighole2026Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DigHole.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DigHole";
+			};
+			name = Release;
+		};
+		FF7DC89E05A21E0233B52F8D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheolsu.dighole2026UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DigHole;
+			};
+			name = Debug;
+		};
+		0BABE679A43EDD5F5CE5F451 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheolsu.dighole2026UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DigHole;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C1B0D475F7746409ADBE8D6F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (720053A8D23AE1812A418094, 935AC6FFCB996012ECD3A455);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		730829ABE91B9E9559449C71 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (6FD51FE8A48050B44AFCCF21, B2F784F5305FC92A81050698);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9D9E17614E53C28989DFBFD7 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (4F1805E2FEC17D315B8F5CF3, 68D252F1D9E55DEBB9712E88);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4B94B7821A186419E6B3B586 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (FF7DC89E05A21E0233B52F8D, 0BABE679A43EDD5F5CE5F451);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1781F676DEDF5767F3243DB0;
+}
