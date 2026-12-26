@@ -90,35 +90,42 @@ final class MineShaftScene: SKScene {
     }
 
     private func setupSurface() {
-        // 밝은 파란 하늘
-        let sky = SKSpriteNode(color: UIColor(red: 0.14, green: 0.62, blue: 0.96, alpha: 1), size: CGSize(width: 900, height: 520))
+        // 대기 원근감이 살아있는 멀티-스톱 하늘 그라데이션
+        let sky = SKSpriteNode(texture: TextureAtlasFactory.shared.skyGradientBackdrop(), size: CGSize(width: 900, height: 540))
         sky.position = CGPoint(x: 0, y: 260)
         sky.zPosition = -20
         worldLayer.addChild(sky)
 
-        // 빛나는 태양 (원작 상단 중앙!)
-        let sun = SKShapeNode(circleOfRadius: 34)
-        sun.fillColor = UIColor(red: 1.0, green: 0.92, blue: 0.36, alpha: 1)
-        sun.strokeColor = UIColor(red: 1.0, green: 0.74, blue: 0.14, alpha: 1)
-        sun.lineWidth = 5
-        sun.position = CGPoint(x: -10, y: 200)
+        // 부드러운 태양 광채 헤일로 + 태양
+        let sunGlow = SKShapeNode(circleOfRadius: 56)
+        sunGlow.fillColor = UIColor(red: 1.0, green: 0.90, blue: 0.45, alpha: 0.22)
+        sunGlow.strokeColor = .clear
+        sunGlow.position = CGPoint(x: -10, y: 205)
+        sunGlow.zPosition = -17
+        worldLayer.addChild(sunGlow)
+
+        let sun = SKShapeNode(circleOfRadius: 28)
+        sun.fillColor = UIColor(red: 1.0, green: 0.95, blue: 0.62, alpha: 1)
+        sun.strokeColor = UIColor(red: 1.0, green: 0.78, blue: 0.24, alpha: 0.85)
+        sun.lineWidth = 4
+        sun.position = CGPoint(x: -10, y: 205)
         sun.zPosition = -16
         worldLayer.addChild(sun)
 
-        // 구름 3개
-        for (idx, pos) in [CGPoint(x: -120, y: 175), CGPoint(x: 105, y: 165), CGPoint(x: -40, y: 255)].enumerated() {
-            let cloud = SKShapeNode(rectOf: CGSize(width: 92 + idx * 12, height: 28), cornerRadius: 14)
-            cloud.fillColor = .white
+        // 부드러운 구름 3개
+        for (idx, pos) in [CGPoint(x: -120, y: 185), CGPoint(x: 105, y: 172), CGPoint(x: -40, y: 265)].enumerated() {
+            let cloud = SKShapeNode(rectOf: CGSize(width: 96 + idx * 14, height: 24), cornerRadius: 12)
+            cloud.fillColor = UIColor.white.withAlphaComponent(0.86)
             cloud.strokeColor = .clear
             cloud.position = pos
             cloud.zPosition = -15
             worldLayer.addChild(cloud)
         }
 
-        // 노란 크레인 + 빨간 화물 컨테이너 + 철수착굴 HQ
+        // 모던 스틸 크레인 + 빨간 컨테이너 + 철수착굴 HQ
         let hq = SKSpriteNode(texture: TextureAtlasFactory.shared.surfaceSceneArtwork())
-        hq.size = CGSize(width: sceneWidth, height: 220)
-        hq.position = CGPoint(x: 0, y: 110)
+        hq.size = CGSize(width: sceneWidth, height: 230)
+        hq.position = CGPoint(x: 0, y: 115)
         hq.zPosition = -5
         worldLayer.addChild(hq)
     }
@@ -368,61 +375,83 @@ final class MineShaftScene: SKScene {
             return container
         }
 
-        // 굴착 완료된 층 (좌측 72% 가로 갱도 + 우측 28% 어두운 수직 드릴 공간)
-        let caveBg = SKSpriteNode(color: UIColor(red: 0.04, green: 0.04, blue: 0.06, alpha: 1), size: CGSize(width: sceneWidth, height: rowHeight + 1))
-        caveBg.zPosition = -14
-        container.addChild(caveBg)
+        // 굴착 완료된 층: 대기 음영 암벽 배경(좌측 72%) + 스틸 가이드 레일이 깔린 수직 드릴 갱도(우측 28%)
+        let caveWall = SKSpriteNode(texture: TextureAtlasFactory.shared.caveBackWallTexture(biome: biome), size: CGSize(width: galleryWidth + 4, height: rowHeight + 1))
+        caveWall.position = CGPoint(x: galleryLeftX + galleryWidth / 2.0, y: 0)
+        caveWall.zPosition = -14
+        container.addChild(caveWall)
 
-        // 좌측 가로 갱도 나무 기둥 3개 & 천장 전등 3개 (원작 시그니처!)
+        let shaftBg = SKSpriteNode(color: UIColor(red: 0.05, green: 0.06, blue: 0.10, alpha: 1), size: CGSize(width: shaftWidth + 4, height: rowHeight + 1))
+        shaftBg.position = CGPoint(x: shaftCenterX, y: 0)
+        shaftBg.zPosition = -14
+        container.addChild(shaftBg)
+
+        // 우측 수직 갱도 스틸 가이드 레일 & 중앙 에너지 도관
+        for railOffset in [-26.0, 26.0] {
+            let rail = SKSpriteNode(color: UIColor(white: 0.24, alpha: 0.65), size: CGSize(width: 4, height: rowHeight + 1))
+            rail.position = CGPoint(x: shaftCenterX + CGFloat(railOffset), y: 0)
+            rail.zPosition = -12
+            container.addChild(rail)
+        }
+        let conduit = SKSpriteNode(color: UIColor(red: biome.accentRGB.r, green: biome.accentRGB.g, blue: biome.accentRGB.b, alpha: 0.24), size: CGSize(width: 3, height: rowHeight + 1))
+        conduit.position = CGPoint(x: shaftCenterX, y: 0)
+        conduit.zPosition = -11
+        container.addChild(conduit)
+
+        // 좌측 가로 갱도 스틸-목재 지지 기둥 3개
         let pillarXs: [CGFloat] = [
             galleryLeftX + galleryWidth * 0.28,
             galleryLeftX + galleryWidth * 0.60,
-            galleryLeftX + galleryWidth * 0.94
+            galleryLeftX + galleryWidth * 0.95
         ]
         for px in pillarXs {
-            let pillar = SKSpriteNode(color: UIColor(red: 0.36, green: 0.22, blue: 0.14, alpha: 1), size: CGSize(width: 9, height: rowHeight - 20))
+            let pillar = SKSpriteNode(color: UIColor(red: 0.26, green: 0.20, blue: 0.16, alpha: 1), size: CGSize(width: 10, height: rowHeight - 20))
             pillar.position = CGPoint(x: px, y: 6)
             pillar.zPosition = -9
             container.addChild(pillar)
+
+            let metalCap = SKSpriteNode(color: UIColor(white: 0.42, alpha: 0.85), size: CGSize(width: 14, height: 5))
+            metalCap.position = CGPoint(x: px, y: rowHeight / 2 - 4)
+            metalCap.zPosition = -8
+            container.addChild(metalCap)
         }
 
+        // 따뜻한 볼류메트릭 원뿔 조명 3개
         let lampXs: [CGFloat] = [
             galleryLeftX + galleryWidth * 0.16,
             galleryLeftX + galleryWidth * 0.48,
             galleryLeftX + galleryWidth * 0.80
         ]
+        let lampTex = TextureAtlasFactory.shared.lampLightConeTexture(biome: biome)
         for lx in lampXs {
-            let glow = SKShapeNode(circleOfRadius: 12)
-            glow.fillColor = biome.hasVillage
-                ? UIColor(red: biome.accentRGB.r, green: biome.accentRGB.g, blue: biome.accentRGB.b, alpha: 0.45)
-                : UIColor(red: 1.0, green: 0.96, blue: 0.82, alpha: 0.35)
-            glow.strokeColor = .clear
-            glow.position = CGPoint(x: lx, y: rowHeight / 2 - 14)
-            glow.zPosition = -8
-            container.addChild(glow)
-
-            let bulb = SKShapeNode(circleOfRadius: 4)
-            bulb.fillColor = .white
-            bulb.strokeColor = .clear
-            bulb.position = CGPoint(x: lx, y: rowHeight / 2 - 12)
-            bulb.zPosition = -7
-            container.addChild(bulb)
+            let cone = SKSpriteNode(texture: lampTex, size: CGSize(width: 78, height: 74))
+            cone.position = CGPoint(x: lx, y: 8)
+            cone.zPosition = -7
+            container.addChild(cone)
         }
 
-        // 좌측 갱도 바닥 암반 스트립 (질감 있는 흙/바위 바닥)
+        // 좌측 갱도 바닥 암반 스트립 (입체 질감 + 림 라이트)
         let floorTex = TextureAtlasFactory.shared.rockTexture(biome: biome, isFloorStrip: true)
         let floorStrip = SKSpriteNode(texture: floorTex, size: CGSize(width: galleryWidth + 4, height: 30))
         floorStrip.position = CGPoint(x: galleryLeftX + galleryWidth / 2.0, y: -rowHeight / 2 + 15)
         floorStrip.zPosition = -6
         container.addChild(floorStrip)
 
-        // 층 깊이 라벨 (좌측 하단, 원작처럼 '1km', '2km', '32km')
+        // 층 깊이 필(Pill) 배지
+        let badgeBg = SKShapeNode(rectOf: CGSize(width: 44, height: 17), cornerRadius: 5)
+        badgeBg.fillColor = UIColor.black.withAlphaComponent(0.55)
+        badgeBg.strokeColor = UIColor.white.withAlphaComponent(0.18)
+        badgeBg.lineWidth = 1
+        badgeBg.position = CGPoint(x: galleryLeftX + 28, y: -rowHeight / 2 + 14)
+        badgeBg.zPosition = -4
+        container.addChild(badgeBg)
+
         let label = SKLabelNode(fontNamed: "AppleSDGothicNeo-Bold")
         label.text = "\(rowIndex + 1)km"
-        label.fontSize = 12
-        label.fontColor = UIColor.white.withAlphaComponent(0.92)
-        label.horizontalAlignmentMode = .left
-        label.position = CGPoint(x: galleryLeftX + 10, y: -rowHeight / 2 + 5)
+        label.fontSize = 10
+        label.fontColor = UIColor.white.withAlphaComponent(0.95)
+        label.verticalAlignmentMode = .center
+        label.position = CGPoint(x: galleryLeftX + 28, y: -rowHeight / 2 + 14)
         label.zPosition = -3
         container.addChild(label)
 

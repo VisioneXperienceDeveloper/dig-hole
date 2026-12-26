@@ -188,26 +188,27 @@ struct MainGameView: View {
                 }
             }
 
-            // 2행: 깊이 & 지층 프로그레스 카드
-            VStack(spacing: 6) {
-                HStack {
-                    HStack(spacing: 5) {
-                        Circle()
-                            .fill(engine.currentBiome.accentColor)
-                            .frame(width: 8, height: 8)
-                        Text("\(engine.state.planet.koreanName) · \(engine.currentBiome.name)")
-                            .font(.caption.bold())
-                            .foregroundStyle(.white)
-                    }
+            // 2행: 프리미엄 옵시디언 글래스 텔레메트리 카드
+            VStack(spacing: 7) {
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(engine.currentBiome.accentColor)
+                        .frame(width: 8, height: 8)
+                        .shadow(color: engine.currentBiome.accentColor, radius: 4)
+                    Text("\(engine.state.planet.koreanName) · \(engine.currentBiome.name)")
+                        .font(.caption.bold())
+                        .foregroundStyle(.white)
                     Spacer()
                     Text("\(engine.currentFloorNumber - 1) km (\(String(format: "%.1f", engine.currentFloorProgress * 100))%)")
                         .font(.caption.monospacedDigit().bold())
-                        .foregroundStyle(.yellow)
+                        .foregroundStyle(
+                            LinearGradient(colors: [.yellow, .orange], startPoint: .leading, endPoint: .trailing)
+                        )
                 }
 
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
-                        Capsule().fill(.white.opacity(0.14))
+                        Capsule().fill(.white.opacity(0.12))
                         Capsule()
                             .fill(
                                 LinearGradient(
@@ -217,41 +218,62 @@ struct MainGameView: View {
                                 )
                             )
                             .frame(width: max(6, geo.size.width * engine.progressRatio))
+                            .shadow(color: .yellow.opacity(0.55), radius: 4)
                     }
                 }
                 .frame(height: 6)
 
-                // 3행: 속도 / 화물실 / 온도 미니 게이지
-                HStack(spacing: 12) {
-                    Label(GameFormat.speed(engine.currentDrillSpeedKmPerSec), systemImage: "speedometer")
-                        .font(.caption2.monospacedDigit())
-                        .foregroundStyle(.white.opacity(0.9))
-
+                HStack(spacing: 10) {
+                    metricChip(icon: "speedometer", text: GameFormat.speed(engine.currentDrillSpeedKmPerSec), tint: .white)
                     Spacer()
-
-                    Label(
-                        String(format: "%.1f%%", engine.cargoFillRatio * 100),
-                        systemImage: "shippingbox.fill"
+                    metricChip(
+                        icon: "shippingbox.fill",
+                        text: String(format: "%.1f%%", engine.cargoFillRatio * 100),
+                        tint: engine.isCargoFull ? .red : .mint
                     )
-                    .font(.caption2.monospacedDigit().bold())
-                    .foregroundStyle(engine.isCargoFull ? .red : .mint)
-
-                    Label(
-                        engine.isOverheated ? "과열!" : "\(Int(engine.currentTemperatureC))°C",
-                        systemImage: engine.isOverheated ? "flame.fill" : "thermometer.medium"
+                    metricChip(
+                        icon: engine.isOverheated ? "flame.fill" : "thermometer.medium",
+                        text: engine.isOverheated ? "과열!" : "\(Int(engine.currentTemperatureC))°C",
+                        tint: engine.isOverheated ? .red : (engine.isFeverActive ? .cyan : .orange)
                     )
-                    .font(.caption2.monospacedDigit().bold())
-                    .foregroundStyle(engine.isOverheated ? .red : (engine.isFeverActive ? .cyan : .orange))
                 }
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 9)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .stroke(.white.opacity(0.16), lineWidth: 1)
+            .padding(.horizontal, 13)
+            .padding(.vertical, 10)
+            .background(
+                ZStack {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Color(red: 0.06, green: 0.08, blue: 0.13).opacity(0.76))
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(.ultraThinMaterial)
+                }
             )
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(
+                        LinearGradient(
+                            colors: [.white.opacity(0.32), .white.opacity(0.06)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 1
+                    )
+            )
+            .shadow(color: .black.opacity(0.35), radius: 12, y: 4)
         }
+    }
+
+    private func metricChip(icon: String, text: String, tint: Color) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: icon)
+                .font(.system(size: 10, weight: .bold))
+            Text(text)
+                .font(.caption2.monospacedDigit().bold())
+        }
+        .foregroundStyle(tint)
+        .padding(.horizontal, 7)
+        .padding(.vertical, 3)
+        .background(.white.opacity(0.07), in: Capsule())
     }
 
     private func currencyPill(icon: String, color: Color, value: String) -> some View {
@@ -437,11 +459,26 @@ struct MainGameView: View {
             tabButton(tab: .codex, icon: "book.closed.fill", title: "도감", badge: anyMilestoneClaimable)
         }
         .padding(8)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(.white.opacity(0.18), lineWidth: 1)
+        .background(
+            ZStack {
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(Color(red: 0.06, green: 0.08, blue: 0.13).opacity(0.80))
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(.ultraThinMaterial)
+            }
         )
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .stroke(
+                    LinearGradient(
+                        colors: [.white.opacity(0.32), .white.opacity(0.06)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
+        )
+        .shadow(color: .black.opacity(0.45), radius: 14, y: 6)
     }
 
     private func tabButton(tab: GameSheetTab, icon: String, title: String, badge: Bool) -> some View {

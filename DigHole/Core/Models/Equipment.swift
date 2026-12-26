@@ -122,18 +122,29 @@ enum EquipmentCatalog {
             case .cargo: return 0.80
             }
         }()
-        let gold = floor(120.0 * kindFactor * pow(3.6, step - 1))
+        let gold = floor(120.0 * kindFactor * pow(5.1, step - 1))
 
-        // 레벨에 맞는 대표 광물 1~2종 요구
-        let allOres = OreType.allCases
-        let primaryOreIndex = min(allOres.count - 1, max(0, level - 2))
-        let primaryOre = allOres[primaryOreIndex]
-        var ores: [OreType: Int] = [primaryOre: Int(12 * pow(1.55, Double(level - 2)))]
+        // 15종 전체 광물이 Lv.2~Lv.12 제작에 고루 활용되도록 매핑 (최후반 플루토늄~언옵티늄 포함)
+        let recipeMap: [Int: (OreType, OreType?)] = [
+            2: (.coal, nil),
+            3: (.copper, nil),
+            4: (.silver, .coal),
+            5: (.gold, .copper),
+            6: (.platinum, .silver),
+            7: (.diamond, .gold),
+            8: (.tantalite, .platinum),
+            9: (.painite, .blackOpal),
+            10: (.obsidian, .uranium238),
+            11: (.plutonium, .polonium),
+            12: (.unobtainium, .einsteinium)
+        ]
 
-        if level >= 4 {
-            let secondaryIndex = max(0, primaryOreIndex - 2)
-            let secondaryOre = allOres[secondaryIndex]
-            ores[secondaryOre] = Int(20 * pow(1.45, Double(level - 3)))
+        var ores: [OreType: Int] = [:]
+        if let pair = recipeMap[level] {
+            ores[pair.0] = Int(12 * pow(1.52, Double(level - 2)))
+            if let secondary = pair.1 {
+                ores[secondary] = Int(16 * pow(1.42, Double(level - 3)))
+            }
         }
 
         return EquipmentRequirement(gold: gold, ores: ores)

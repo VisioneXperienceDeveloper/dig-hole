@@ -23,10 +23,10 @@ struct MinerSlot: Codable, Identifiable, Equatable {
         return (1.2 + Double(index) * 0.9) * Double(level) * pow(1.22, Double(level - 1))
     }
 
-    /// 다음 레벨 업그레이드(또는 고용) 골드 비용
+    /// 다음 레벨 업그레이드(또는 고용) 골드 비용 (전 구간 1.5~6분 투자 회수 커브)
     var nextUpgradeCost: Double {
-        let base = 45.0 * pow(4.2, Double(index))
-        return floor(base * pow(1.75, Double(level)))
+        let base = 45.0 * pow(6.2, Double(index))
+        return floor(base * pow(1.85, Double(level)))
     }
 }
 
