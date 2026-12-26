@@ -16,6 +16,7 @@ struct MainGameView: View {
     @Bindable var engine: GameEngine
     @State private var scene: MineShaftScene
     @State private var activeSheet: GameSheetTab?
+    @State private var showOreDrawer: Bool = true
 
     init(engine: GameEngine) {
         self.engine = engine
@@ -60,6 +61,14 @@ struct MainGameView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 8)
                 }
+
+                // 우상단 실시간 광석 보유 현황 서랍 (원작 시그니처 + 2026 글래스 스타일)
+                HStack {
+                    Spacer()
+                    liveOreDrawer
+                }
+                .padding(.horizontal, 12)
+                .padding(.top, 6)
 
                 Spacer()
 
@@ -191,7 +200,7 @@ struct MainGameView: View {
                             .foregroundStyle(.white)
                     }
                     Spacer()
-                    Text("\(GameFormat.depth(engine.state.depthKm)) / 12,742 km")
+                    Text("\(engine.currentFloorNumber - 1) km (\(String(format: "%.1f", engine.currentFloorProgress * 100))%)")
                         .font(.caption.monospacedDigit().bold())
                         .foregroundStyle(.yellow)
                 }
@@ -221,7 +230,7 @@ struct MainGameView: View {
                     Spacer()
 
                     Label(
-                        "\(engine.state.totalStoredOres)/\(engine.cargoCapacity)",
+                        String(format: "%.1f%%", engine.cargoFillRatio * 100),
                         systemImage: "shippingbox.fill"
                     )
                     .font(.caption2.monospacedDigit().bold())
@@ -311,6 +320,59 @@ struct MainGameView: View {
         .padding(10)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(.yellow.opacity(0.6), lineWidth: 1))
+    }
+
+    // MARK: - Live Ore Inventory Drawer (원작 우상단 광석 카운터)
+
+    private var liveOreDrawer: some View {
+        let discovered = OreType.allCases.filter { engine.state.discoveredOres.contains($0) || (engine.state.ores[$0] ?? 0) > 0 }
+        return VStack(alignment: .trailing, spacing: 4) {
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    showOreDrawer.toggle()
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: "cube.fill")
+                        .font(.caption2)
+                        .foregroundStyle(.yellow)
+                    Text("광석 \(engine.state.totalStoredOres)/\(engine.cargoCapacity)")
+                        .font(.caption2.monospacedDigit().bold())
+                        .foregroundStyle(engine.isCargoFull ? .red : .white)
+                    Image(systemName: showOreDrawer ? "chevron.up" : "chevron.down")
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.horizontal, 9)
+                .padding(.vertical, 5)
+                .background(.ultraThinMaterial, in: Capsule())
+                .overlay(Capsule().stroke(.white.opacity(0.16), lineWidth: 1))
+            }
+
+            if showOreDrawer {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(discovered.prefix(5)) { ore in
+                        HStack(spacing: 6) {
+                            Circle()
+                                .fill(ore.color)
+                                .frame(width: 10, height: 10)
+                            Text(ore.koreanName)
+                                .font(.system(size: 10, weight: .semibold))
+                                .foregroundStyle(.white.opacity(0.85))
+                            Spacer(minLength: 8)
+                            Text("\(engine.state.ores[ore] ?? 0)")
+                                .font(.system(size: 11, weight: .bold, design: .monospaced))
+                                .foregroundStyle(.white)
+                        }
+                    }
+                }
+                .frame(width: 116)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 7)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(.white.opacity(0.16), lineWidth: 1))
+            }
+        }
     }
 
     // MARK: - Right Quick Actions
